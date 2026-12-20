@@ -1,0 +1,17 @@
+Issue Type,Summary,Description,Priority,Story Points,Labels
+Epic,Browse and Search,Epic 1: Allow shoppers to search and browse grocery products,Highest,,epic
+Epic,Cart and Checkout,Epic 2: Manage cart items promo codes and checkout,Highest,,epic
+Epic,Delivery Tracking,Epic 3: Choose time slots track order status and confirm delivery,High,,epic
+Story,US-01: Search groceries by product name,"As a shopper, I want to search groceries by product name, so that I can find items quickly.",Highest,2,Must
+Story,US-02: Filter products by category,"As a shopper, I want to filter products by category (fruits, dairy, bakery), so that I can browse only what I need.",Highest,2,Must
+Story,US-03: View product details,"As a shopper, I want to view product details (price, weight, expiry/stock status), so that I know what I am buying.",Highest,2,Must
+Story,US-04: Mark out-of-stock items clearly,"As a shopper, I want to see out-of-stock items clearly marked, so that I don't waste time trying to order them.",Medium,1,Should
+Story,US-05: Add and remove items in cart,"As a shopper, I want to add and remove items in my cart, so that I can control what I order.",Highest,3,Must
+Story,US-06: Update item quantities in cart,"As a shopper, I want to update item quantities in my cart, so that I can buy the exact amount I need.",Highest,2,Must
+Story,US-07: Apply promo code at checkout,"As a shopper, I want to apply a promo code at checkout, so that I can get eligible discounts.",Low,3,Could
+Story,US-08: Pay using Cash on Delivery,"As a shopper, I want to pay using Cash on Delivery at checkout, so that I can place an order immediately.",Highest,3,Must
+Story,US-09: Choose a delivery time slot,"As a shopper, I want to choose a delivery time slot during checkout, so that groceries arrive when I am home.",Highest,5,Must
+Story,US-10: View live order status steps,"As a shopper, I want to see my order status (Placed, Packed, Out for Delivery, Delivered), so that I know its progress.",Highest,3,Must
+Story,US-11: SMS alert when out for delivery,"As a shopper, I want to receive an SMS alert within 1 minute of my order being marked 'Out for Delivery', so that I am ready to receive it.",Medium,3,Should
+Story,US-12: Delivery agent confirms delivery,"As a delivery agent, I want to mark an order as delivered with a photo or OTP, so that delivery is confirmed accurately.",Low,5,Could
+
