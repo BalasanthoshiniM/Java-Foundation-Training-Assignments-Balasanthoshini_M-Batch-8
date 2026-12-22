@@ -2,12 +2,13 @@ import java.util.*;
 
 public class Main {
 
-    // Task 1: BST stored in simple parallel arrays (no extra Node class)
-    static String[] bstVal = new String[50];
-    static int[] left = new int[50];
-    static int[] right = new int[50];
-    static int root = -1;
-    static int nodeCount = 0;
+    // Task 1: BST using a Node class
+    static class Node {
+        String val;
+        Node left, right;
+        Node(String val) { this.val = val; }
+    }
+    static Node root = null;
 
     public static void main(String[] args) {
         task1BST();
@@ -18,46 +19,40 @@ public class Main {
     }
 
     // ==================== TASK 1: BINARY SEARCH TREE ====================
-    static int bstInsert(int node, String value) {
-        if (node == -1) {
-            int idx = nodeCount++;
-            bstVal[idx] = value;
-            left[idx] = -1;
-            right[idx] = -1;
-            return idx;
-        }
-        int cmp = value.compareTo(bstVal[node]);
-        if (cmp < 0) left[node] = bstInsert(left[node], value);
-        else if (cmp > 0) right[node] = bstInsert(right[node], value);
+    static Node bstInsert(Node node, String value) {
+        if (node == null) return new Node(value);
+        int cmp = value.compareTo(node.val);
+        if (cmp < 0) node.left = bstInsert(node.left, value);
+        else if (cmp > 0) node.right = bstInsert(node.right, value);
         return node;
     }
 
-    static boolean bstSearch(int node, String target) {
-        if (node == -1) return false;
-        int cmp = target.compareTo(bstVal[node]);
+    static boolean bstSearch(Node node, String target) {
+        if (node == null) return false;
+        int cmp = target.compareTo(node.val);
         if (cmp == 0) return true;
-        return (cmp < 0) ? bstSearch(left[node], target) : bstSearch(right[node], target);
+        return (cmp < 0) ? bstSearch(node.left, target) : bstSearch(node.right, target);
     }
 
-    static void inorder(int node) {
-        if (node == -1) return;
-        inorder(left[node]);
-        System.out.print(bstVal[node] + " ");
-        inorder(right[node]);
+    static void inorder(Node node) {
+        if (node == null) return;
+        inorder(node.left);
+        System.out.print(node.val + " ");
+        inorder(node.right);
     }
 
-    static void preorder(int node) {
-        if (node == -1) return;
-        System.out.print(bstVal[node] + " ");
-        preorder(left[node]);
-        preorder(right[node]);
+    static void preorder(Node node) {
+        if (node == null) return;
+        System.out.print(node.val + " ");
+        preorder(node.left);
+        preorder(node.right);
     }
 
-    static void postorder(int node) {
-        if (node == -1) return;
-        postorder(left[node]);
-        postorder(right[node]);
-        System.out.print(bstVal[node] + " ");
+    static void postorder(Node node) {
+        if (node == null) return;
+        postorder(node.left);
+        postorder(node.right);
+        System.out.print(node.val + " ");
     }
 
     static void task1BST() {
